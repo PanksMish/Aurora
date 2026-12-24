@@ -6,9 +6,9 @@
 # Plug in the laptop, keep the same power mode as before. The script is safe to re-run (--resume).
 set -eo pipefail
 CODE="$(cd "$(dirname "$0")/../code" && pwd)"
-DATA="C:/Users/SHRAVANI/Downloads/aurora_harness/DATA"        # RWF-2000 split used in Round 4
-F112="C:/Users/SHRAVANI/Downloads/aurora_harness/FRAMES"      # 8 x 112 px frame cache
-F224="C:/Users/SHRAVANI/Downloads/aurora_round3/FRAMES_256"   # 224 px frame cache
+DATA="$(cd "$(dirname "$0")" && pwd)/work/DATA"
+F112="$(cd "$(dirname "$0")" && pwd)/work/FRAMES"
+F224="$(cd "$(dirname "$0")" && pwd)/work/FRAMES_256"
 OUT="$(pwd)/round6_out"; mkdir -p "$OUT"; cd "$OUT"
 PY="python -u -W ignore"
 PILOT="--root $DATA --cache $F112 --T 8 --size 112 --bs 8 --workers 4"
