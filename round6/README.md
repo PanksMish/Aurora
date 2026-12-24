@@ -1,0 +1,2 @@
+# Round 6: Islam-2S baseline
+`code/external.py` now registers **Islam-2S**, our re-implementation (from the paper's description, not the authors' code) of the two-stream MobileNetV2 + separable ConvLSTM design of Islam et al. (IJCNN 2021). `run_islam.sh` trains it under the paper's protocol (same split, lr grid on validation, 5 seeds) and times it. Report it as "a re-implementation in the style of Islam et al.".

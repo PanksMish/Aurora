@@ -241,5 +241,8 @@ def build(name, n_cls=2, pretrained=True):
         return VideoNet(m)
     from external import EXTERNAL
     if base in EXTERNAL:
-        return EXTERNAL[base](n_cls)
+        try:
+            return EXTERNAL[base](n_cls, pretrained=pretrained)
+        except TypeError:
+            return EXTERNAL[base](n_cls)
     raise NotImplementedError(f"{base}: register the official implementation in external.py")
