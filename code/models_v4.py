@@ -16,7 +16,7 @@ So v2 keeps the motion stream and the uncertainty head, and changes the rest for
   build("AURORA-v2")          -> lr + tc + gf + fb   (the proposed v2)
   build("AURORA-v2+lr+tc")    -> exactly the listed switches (for the ablation); "AURORA-v2+none" = none on
 Everything else (baselines, AURORA-Net with its Round 2/3 switches) is delegated to models_v3.build.
-These are hypotheses: none of them has been trained yet.
+Each switch is evaluated in the ablation reported in the paper.
 """
 import torch
 import torch.nn as nn

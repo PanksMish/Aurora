@@ -34,7 +34,7 @@ RWF-2000: 5 seeds (TSN, C-LSTM 3). Hockey Fights: 3 seeds, learning rates reused
 code/             training, models, evaluation (see below)
 round5/           second-dataset split builder and the run script for speed + Hockey Fights
 splits/           exact train/val/test lists for RWF-2000 (our 85/15 train/val split) and Hockey Fights (70/15/15)
-results/          every number in the paper: per-seed CSVs, confusion matrices, speed runs, ablation, uncertainty
+results/          per-seed CSVs, per-model confusion matrices, learning-rate grid, speed runs, ablations (including the v2 switch ablation per seed), HITL (mean/std per round) and uncertainty (seed 0)
 paper_figures/    scripts that draw the paper's figures from results/
 ```
 Key files: `code/train.py` (all models and flags), `code/models_v4.py` (AURORA; imports `models_v3.py`, which holds the base model, baselines and ablation switches), `code/data.py`, `code/cache_frames.py`, `code/make_split.py` (RWF-2000 split, groups clips by source video), `code/efficiency.py` (params, GFLOPs, CPU/GPU latency), `code/dump_uncertainty.py`, `code/hitl.py`, `code/pick.py` (learning-rate choice by validation), `code/ema.py`.
@@ -63,6 +63,8 @@ The datasets are not redistributed here.
 We use the datasets for non-commercial research only and do not print frames from them.
 
 ## Notes
+- Not in this repository: per-seed HITL curves (only mean and std per round were recorded), edge-device timings (not measured) and re-runs of published lightweight models (not done).
+- Accuracy tables come from one deterministic forward pass; MC dropout (K=8) is used only for the uncertainty analysis.
 - `results/rwf2000/uncertainty_seed0.csv` and the uncertainty AUROC (0.78) come from **one** trained model (seed 0).
 - HITL (`code/hitl.py`): entropy-based selection did **not** beat random selection in our pilot (5 seeds); we make no claim for it.
 - The pilot ablations use 8 frames, 112 px, 5 epochs; see the paper for the protocol.
