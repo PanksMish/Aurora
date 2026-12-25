@@ -65,7 +65,8 @@ The datasets are not redistributed here.
 We use the datasets for non-commercial research only and do not print frames from them.
 
 ## Notes
-- Not in this repository: per-seed HITL curves (only mean and std per round were recorded), edge-device timings (not measured) and re-runs of published lightweight models (not done).
+- Per-seed HITL curves and per-seed pilot component-ablation results are in `results/rwf2000/pilot/`.
+- Not in this repository: edge-device timings (not measured) and re-runs of published lightweight models (not done).
 - Accuracy tables come from one deterministic forward pass; MC dropout (K=8) is used only for the uncertainty analysis.
 - `results/rwf2000/uncertainty_seed0.csv` and the uncertainty AUROC (0.78) come from **one** trained model (seed 0).
 - HITL (`code/hitl.py`): entropy-based selection did **not** beat random selection in our pilot (5 seeds); we make no claim for it.
