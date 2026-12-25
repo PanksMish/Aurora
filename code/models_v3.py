@@ -6,7 +6,7 @@
   AURORA-Net+aux   auxiliary classifier on each stream during training (stops one stream dominating)
   AURORA-Net+all   all four.   Combine freely: AURORA-Net+ts+tp
 
-Nothing here has been run. Whether each switch helps is an empirical question: choose by VAL accuracy.
+Whether each switch helps is an empirical question; the ablation in the paper reports it. Choose by VAL accuracy.
 """
 import torch
 import torch.nn as nn

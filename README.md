@@ -1,6 +1,6 @@
 # AURORA — lightweight dual-stream violence detection
 
-Code, splits and measured results for **AURORA: A Lightweight Dual-Stream Network for Violence Detection in Surveillance Video — An Accuracy–Efficiency Study** (Pankaj Mishra, Shravani Mohide; K. J. Somaiya School of Engineering, Somaiya Vidyavihar University).
+Code, splits and the main measured results for **AURORA: A Lightweight Dual-Stream Network for Violence Detection in Surveillance Video — An Accuracy–Efficiency Study** (Pankaj Mishra, Shravani Mohide; K. J. Somaiya School of Engineering, Somaiya Vidyavihar University).
 
 AURORA uses two MobileNetV2 streams (appearance and half-resolution frame differences), a per-frame descriptor with a residual temporal convolution and attention pooling, gated fusion, and a Monte-Carlo-dropout head that returns a fight probability and a predictive entropy. It has 5.3 M parameters and 11.4 GFLOPs per 16-frame clip.
 
@@ -11,6 +11,7 @@ AURORA uses two MobileNetV2 streams (appearance and half-resolution frame differ
 | `AURORA-Net` | AURORA-base | the earlier design: ConvLSTM + cross-stream attention (CAF) |
 | `AURORA-v2+none/+lr/+tc/+gf/+fb` | ablation rows | AURORA with only the listed switches |
 | `AURORA-Net+sg+nu`, `+cc+nu`, `+nu` | ablation rows | base model: appearance only / + motion (concat) / + CAF |
+| `Islam-2S` | baseline | two-stream SepConvLSTM design in the style of Islam et al. (IJCNN 2021), adapted to our pipeline; NOT their model (see header of `code/external.py`) |
 | `3D-CNN`, `Swin-ViT`, `TSN`, `C-LSTM` | baselines | R3D-18, Swin3D-T, TSN (ResNet-50), MobileNetV2 + ConvLSTM |
 
 ## Measured results (test set, mean ± std over seeds; one protocol for all models)
@@ -24,8 +25,9 @@ Full protocol: 16 frames, 224×224, 15 epochs, batch 4, AdamW, one-cycle schedul
 | Swin-ViT | 88.30 ± 2.26 | 97.56 ± 1.02 | 27.85 | 87.8 | 64.3 | 508.5 |
 | TSN | 80.92 ± 1.23 (3 seeds) | 98.44 ± 0.77 | 23.51 | 130.8 | 38.5 | 485.1 |
 | C-LSTM | 77.50 ± 1.50 (3 seeds) | 96.67 ± 1.15 | 3.57 | 11.7 | 16.9 | 143.8 |
+| Islam-2S (adapted, not the published model) | 84.00 ± 1.63 | not run | 5.04 | 18.8 | 30.3* | 311.8* |
 
-RWF-2000: 5 seeds (TSN, C-LSTM 3). Hockey Fights: 3 seeds, learning rates reused from RWF-2000 and not re-tuned. Speed: one session, mean of two runs, RTX 4050 Laptop GPU and Core i5-13420H.
+RWF-2000: 5 seeds (TSN, C-LSTM 3). Hockey Fights: 3 seeds, learning rates reused from RWF-2000 and not re-tuned. Speed: one session, mean of two runs (*Islam-2S was timed later, same laptop and settings), RTX 4050 Laptop GPU and Core i5-13420H.
 
 **Read this honestly:** AURORA is a cheap model, not an accurate one. It is 7–8 points below 3D-CNN and Swin-ViT on RWF-2000, trails the stronger baselines on Hockey Fights (a small, nearly saturated test set: 150 clips), and is not more accurate or faster than the similarly priced C-LSTM there. Its case is 28× / 7.7× fewer GFLOPs than 3D-CNN / Swin-ViT and 1.6–1.8× the speed of AURORA-base at equal accuracy. Training is not bit-for-bit reproducible on our hardware (cuDNN benchmark mode); the same configuration varied by a few points between runs.
 

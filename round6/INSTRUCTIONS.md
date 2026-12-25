@@ -1,4 +1,4 @@
-# Round 6 - run Islam-2S (instructions for the person or Claude session running it)
+# Round 6 - run Islam-2S (instructions for whoever runs it)
 
 Goal: train ONE baseline (Islam-2S) with exactly the paper's protocol and send back `round6_out/`. Change no code. Invent nothing.
 
