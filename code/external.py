@@ -16,13 +16,11 @@ EXTERNAL = {}
 
 
 # ---------------------------------------------------------------------------------------------
-# Islam-2S: our re-implementation of the efficient two-stream design of Islam et al. (IJCNN 2021),
-# "Efficient Two-Stream Network for Violence Detection Using Separable Convolutional LSTM".
-# It is written from the paper's description, NOT from the authors' code (none was available to us),
-# so report it as "a re-implementation in the style of Islam et al.", never as their official model.
-# Design: two ImageNet MobileNetV2 streams (RGB frames; frame differences), each followed by a
-# separable ConvLSTM, fused by element-wise multiplication of the two feature maps, global average
-# pooling and a linear classifier. Trained with OUR protocol (same splits, 16 frames, 224 px).
+# Islam-2S: a two-stream SepConvLSTM design IN THE STYLE OF Islam et al. (IJCNN 2021), adapted to our pipeline.
+# It is NOT their model. Differences from the paper: they truncate a width-0.35 MobileNetV2 (7x7x56 maps, 64-filter
+# SepConvLSTM, 0.33 M params), use LeakyReLU(RGB) x Sigmoid(diff) fusion, background-suppressed frames, an FC head,
+# 32 frames and ~150 epochs; this version uses the full-width MobileNetV2 shared with AURORA, plain multiplication,
+# a linear head, 16 frames and our 15-epoch recipe. Report it as "Islam-2S, adapted", never as their result.
 # ---------------------------------------------------------------------------------------------
 import torch
 import torch.nn as nn
