@@ -1,0 +1,122 @@
+START Fri, Dec 25, 2026 10:38:29 AM
+=== smoke test
+  epoch 1/1 val 71.67
+Islam-2S 0 {'accuracy': 76.25, 'f1': 74.11444141689373, 'auc': 0.8446875, 'val_accuracy': 71.66666666666667, 'best_epoch': 1}
+=== step 1: lr grid on VALIDATION (pilot protocol, seed 0)
+  epoch 1/5 val 77.92
+  epoch 2/5 val 77.08
+  epoch 3/5 val 69.58
+  epoch 4/5 val 77.08
+  epoch 5/5 val 75.83
+Islam-2S@lr3e-4 0 {'accuracy': 75.25, 'f1': 76.59574468085107, 'auc': 0.835325, 'val_accuracy': 77.91666666666667, 'best_epoch': 1}
+  epoch 1/5 val 71.67
+  epoch 2/5 val 77.50
+  epoch 3/5 val 79.58
+  epoch 4/5 val 81.25
+  epoch 5/5 val 80.42
+Islam-2S@lr1e-4 0 {'accuracy': 80.75, 'f1': 79.68337730870712, 'auc': 0.877925, 'val_accuracy': 81.25, 'best_epoch': 4}
+  epoch 1/5 val 72.92
+  epoch 2/5 val 75.00
+  epoch 3/5 val 80.00
+  epoch 4/5 val 80.42
+  epoch 5/5 val 80.83
+Islam-2S@lr3e-5 0 {'accuracy': 77.5, 'f1': 75.80645161290323, 'auc': 0.8765375, 'val_accuracy': 80.83333333333333, 'best_epoch': 5}
+chosen lr (val): 0.0001
+=== step 2: full protocol, 5 seeds (16 frames, 224 px, 15 epochs, batch 4)
+  epoch 1/15 val 71.67
+  epoch 2/15 val 71.67
+  epoch 3/15 val 77.50
+  epoch 4/15 val 78.33
+  epoch 5/15 val 82.92
+  epoch 6/15 val 75.83
+  epoch 7/15 val 82.08
+  epoch 8/15 val 81.25
+  epoch 9/15 val 77.92
+  epoch 10/15 val 79.58
+  epoch 11/15 val 81.67
+  epoch 12/15 val 79.17
+  epoch 13/15 val 77.08
+  epoch 14/15 val 77.50
+  epoch 15/15 val 79.17
+Islam-2S 0 {'accuracy': 83.5, 'f1': 82.8125, 'auc': 0.9003625000000001, 'val_accuracy': 82.91666666666667, 'best_epoch': 5}
+Islam-2S 0 already finished, reused
+  epoch 1/15 val 77.08
+  epoch 2/15 val 74.58
+  epoch 3/15 val 81.25
+  epoch 4/15 val 82.08
+  epoch 5/15 val 85.42
+  epoch 6/15 val 77.50
+  epoch 7/15 val 79.17
+  epoch 8/15 val 84.17
+  epoch 9/15 val 82.92
+  epoch 10/15 val 78.75
+  epoch 11/15 val 81.25
+  epoch 12/15 val 82.92
+  epoch 13/15 val 80.83
+  epoch 14/15 val 84.17
+  epoch 15/15 val 84.17
+Islam-2S 1 {'accuracy': 82.5, 'f1': 83.79629629629629, 'auc': 0.8985875000000001, 'val_accuracy': 85.41666666666666, 'best_epoch': 5}
+Islam-2S 0 already finished, reused
+Islam-2S 1 already finished, reused
+  epoch 1/15 val 75.42
+  epoch 2/15 val 75.83
+  epoch 3/15 val 85.00
+  epoch 4/15 val 76.25
+  epoch 5/15 val 82.50
+  epoch 6/15 val 83.75
+  epoch 7/15 val 77.50
+  epoch 8/15 val 85.00
+  epoch 9/15 val 84.17
+  epoch 10/15 val 79.58
+  epoch 11/15 val 85.42
+  epoch 12/15 val 84.17
+  epoch 13/15 val 87.50
+  epoch 14/15 val 86.25
+  epoch 15/15 val 87.50
+Islam-2S 2 {'accuracy': 86.75, 'f1': 86.30490956072352, 'auc': 0.9242499999999999, 'val_accuracy': 87.5, 'best_epoch': 13}
+Islam-2S 0 already finished, reused
+Islam-2S 1 already finished, reused
+Islam-2S 2 already finished, reused
+  epoch 1/15 val 77.08
+  epoch 2/15 val 80.00
+  epoch 3/15 val 78.75
+  epoch 4/15 val 87.08
+  epoch 5/15 val 85.83
+  epoch 6/15 val 81.67
+  epoch 7/15 val 80.83
+  epoch 8/15 val 85.42
+  epoch 9/15 val 85.42
+  epoch 10/15 val 84.17
+  epoch 11/15 val 85.00
+  epoch 12/15 val 85.42
+  epoch 13/15 val 85.42
+  epoch 14/15 val 86.67
+  epoch 15/15 val 86.67
+Islam-2S 3 {'accuracy': 83.25, 'f1': 83.53808353808354, 'auc': 0.912875, 'val_accuracy': 87.08333333333333, 'best_epoch': 4}
+Islam-2S 0 already finished, reused
+Islam-2S 1 already finished, reused
+Islam-2S 2 already finished, reused
+Islam-2S 3 already finished, reused
+  epoch 1/15 val 77.08
+  epoch 2/15 val 78.75
+  epoch 3/15 val 79.58
+  epoch 4/15 val 81.67
+  epoch 5/15 val 80.00
+  epoch 6/15 val 84.58
+  epoch 7/15 val 84.17
+  epoch 8/15 val 81.25
+  epoch 9/15 val 82.08
+  epoch 10/15 val 85.00
+  epoch 11/15 val 85.42
+  epoch 12/15 val 82.50
+  epoch 13/15 val 85.00
+  epoch 14/15 val 80.83
+  epoch 15/15 val 82.92
+Islam-2S 4 {'accuracy': 84.0, 'f1': 84.23645320197043, 'auc': 0.9108875, 'val_accuracy': 85.41666666666666, 'best_epoch': 11}
+=== step 3: speed (run with nothing else running, laptop plugged in)
+{'method': 'Islam-2S', 'T': 16, 'size': 224, 'cpu_latency_ms_bs1_fp32': 313.1, 'cpu_fps_bs1_fp32': 51.1, 'gpu_latency_ms_bs1_fp32': 30.9, 'gpu_fps_bs1_fp32': 517.2, 'gpu_latency_ms_bs1_bf16': 22.3, 'gpu_fps_bs1_bf16': 716.1, 'gpu_clips_per_s_bs32_bf16': 44.5, 'gpu_fps_bs32_bf16': 711.8, 'cpu': '13th Gen Intel(R) Core(TM) i5-13420H', 'cpu_threads': 12, 'gpu': 'NVIDIA GeForce RTX 4050 Laptop GPU'}
+wrote efficiency_16x224_run1.csv
+{'method': 'Islam-2S', 'T': 16, 'size': 224, 'cpu_latency_ms_bs1_fp32': 310.4, 'cpu_fps_bs1_fp32': 51.5, 'gpu_latency_ms_bs1_fp32': 29.6, 'gpu_fps_bs1_fp32': 541.2, 'gpu_latency_ms_bs1_bf16': 22.8, 'gpu_fps_bs1_bf16': 703.0, 'gpu_clips_per_s_bs32_bf16': 45.1, 'gpu_fps_bs32_bf16': 721.9, 'cpu': '13th Gen Intel(R) Core(TM) i5-13420H', 'cpu_threads': 12, 'gpu': 'NVIDIA GeForce RTX 4050 Laptop GPU'}
+wrote efficiency_16x224_run2.csv
+=== DONE. Send back the whole round6_out folder (zip it).
+EXIT 0 Fri, Dec 25, 2026 2:01:19 PM
